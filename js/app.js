@@ -149,7 +149,8 @@
   $("#addHeroBtn").addEventListener("click", function () {
     var name = $("#addHeroSelect").value, t = $("#addHeroTier").value, list = tierData[tierView][tierLane];
     var exists = ["S", "A", "B", "C"].some(function (k) { return (list[k] || []).some(function (e) { return e.hero === name; }); });
-    if (exists) { alert(lang() === "id" ? "Hero sudah ada di lane ini." : "Hero is already in this lane."); return; }
+    $("#editorMsg").innerHTML = exists ? bi(name + " is already in this lane.", name + " sudah ada di lane ini.") : "";
+    if (exists) return;
     (list[t] = list[t] || []).push({ hero: name, basis: "E", en: "", id: "" });
     saveTier(); renderTier();
   });
@@ -159,8 +160,16 @@
     box.value = "lists: " + JSON.stringify(tierData, null, 2);
     box.select();
   });
+  var resetArmed = false;
   $("#resetBtn").addEventListener("click", function () {
-    if (!confirm(lang() === "id" ? "Hapus semua perubahan lokal?" : "Discard all local changes?")) return;
+    if (!resetArmed) {
+      resetArmed = true;
+      $("#editorMsg").innerHTML = bi("Click Reset again to discard all local changes.", "Klik Reset lagi untuk menghapus semua perubahan lokal.");
+      setTimeout(function () { resetArmed = false; }, 4000);
+      return;
+    }
+    resetArmed = false;
+    $("#editorMsg").innerHTML = "";
     store(TL_KEY, null);
     tierData = JSON.parse(JSON.stringify(TL.lists));
     $("#tierMeta").innerHTML = metaNote();
