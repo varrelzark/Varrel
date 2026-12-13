@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobile Legends 101</title>
-<meta name="claude:search" content="A bilingual English and Indonesian study guide for Mobile Legends: Bang Bang. Read role guides, macro from early to late game, drafting and team composition, browse a per-lane tier list, practise in a draft simulator, look up counters, take a decision quiz and track objective timers. Dark navy and gold esports-style site, similar to a MOBA wiki or coaching handbook.">
+<meta name="claude:search" content="A bilingual English and Indonesian study guide for Mobile Legends: Bang Bang. Read role guides, macro from early to late game, drafting and team composition, browse a per-lane tier list, practise in a draft simulator, look up counters, take a decision quiz and track objective timers. Night-jungle green esports-style site with an illustrated MOBA map, similar to a MOBA wiki or coaching handbook.">
 <meta name="description" content="Mobile Legends 101: tier list, macro from early to late game, drafting, team composition, decision making and role guides for Jungle, Mid, Roam, EXP and Gold lane. English + Bahasa Indonesia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -39,40 +42,179 @@
 
 <!-- ============================ HOME ============================ -->
 <section class="page" id="page-home">
-  <div class="hero-banner">
-    <h1>Mobile Legends <span style="color:var(--gold)">101</span></h1>
-    <p class="en">Everything you need to stop just playing heroes and start playing the game: how the map works, what every role does minute by minute, how to draft, which compositions win, and how to make better calls. Plus a researched tier list and practice tools.</p>
-    <p class="id">Semua yang kamu butuhkan supaya tidak sekadar main hero, tapi main game-nya: cara kerja map, tugas tiap role dari menit ke menit, cara draft, komposisi yang menang, dan cara mengambil keputusan yang lebih baik. Plus tier list hasil riset dan alat latihan.</p>
-    <div class="pill-row">
-      <a class="pill" href="#tierlist">🏆 Tier List</a>
-      <a class="pill" href="#macro">🗺️ Macro</a>
-      <a class="pill" href="#draftsim">🎯 <span class="en">Draft simulator</span><span class="id">Simulasi draft</span></a>
-      <a class="pill" href="#quiz">🧠 <span class="en">Decision quiz</span><span class="id">Quiz keputusan</span></a>
+
+  <div class="landing-hero">
+    <div class="lh-copy">
+      <p class="lh-kicker"><span class="en">A free study guide · English + Bahasa Indonesia</span><span class="id">Panduan belajar gratis · English + Bahasa Indonesia</span></p>
+      <h1 class="lh-title">Mobile Legends <span>101</span></h1>
+      <p class="lh-lead en">Stop just playing heroes. Start playing the map: what every role does minute by minute, how to draft, which compositions win, and how to make the call that decides the game.</p>
+      <p class="lh-lead id">Berhenti sekadar main hero. Mulai main map-nya: tugas tiap role dari menit ke menit, cara draft, komposisi yang menang, dan cara mengambil keputusan yang menentukan game.</p>
+      <div class="lh-cta">
+        <a class="btn primary big" href="#basics"><span class="en">Start learning</span><span class="id">Mulai belajar</span></a>
+        <a class="btn big" href="#tierlist"><span class="en">See the tier list</span><span class="id">Lihat tier list</span></a>
+      </div>
+      <p class="lh-hint en">Tap a lane on the map to open its role guide.</p>
+      <p class="lh-hint id">Ketuk lane di map untuk membuka panduan role-nya.</p>
     </div>
+
+    <figure class="lh-map">
+      <svg viewBox="0 0 600 600" role="img" aria-label="Simplified MOBA map with three lanes, river, jungle, Turtle and Lord">
+        <defs>
+          <radialGradient id="g-ground" cx="50%" cy="50%" r="70%">
+            <stop offset="0" stop-color="#1d5442"/><stop offset=".65" stop-color="#123a2e"/><stop offset="1" stop-color="#0a221b"/>
+          </radialGradient>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+          <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+        </defs>
+        <rect x="6" y="6" width="588" height="588" rx="34" fill="url(#g-ground)" stroke="#2f6b58" stroke-width="2"/>
+
+        <!-- jungle trees -->
+        <g fill="#0c2a21" opacity=".95">
+          <circle cx="170" cy="250" r="34"/><circle cx="205" cy="225" r="26"/><circle cx="150" cy="300" r="24"/><circle cx="240" cy="430" r="30"/><circle cx="200" cy="455" r="22"/><circle cx="285" cy="440" r="20"/>
+          <circle cx="430" cy="350" r="34"/><circle cx="395" cy="375" r="26"/><circle cx="450" cy="300" r="24"/><circle cx="360" cy="170" r="30"/><circle cx="400" cy="145" r="22"/><circle cx="315" cy="160" r="20"/>
+        </g>
+        <g fill="#1f5a45">
+          <circle cx="178" cy="242" r="12"/><circle cx="245" cy="422" r="10"/><circle cx="422" cy="358" r="12"/><circle cx="355" cy="178" r="10"/><circle cx="208" cy="220" r="8"/><circle cx="392" cy="380" r="8"/>
+        </g>
+
+        <!-- river -->
+        <path d="M30 30 C150 170 230 250 300 300 C370 350 450 430 570 570" fill="none" stroke="#38b7c9" stroke-width="54" opacity=".22" filter="url(#glow)"/>
+        <path d="M30 30 C150 170 230 250 300 300 C370 350 450 430 570 570" fill="none" stroke="#2b8fa1" stroke-width="34" stroke-linecap="round" opacity=".75"/>
+        <path d="M30 30 C150 170 230 250 300 300 C370 350 450 430 570 570" fill="none" stroke="#8be3ee" stroke-width="2" stroke-dasharray="6 14" opacity=".6"/>
+
+        <!-- lanes (clickable) -->
+        <a href="#roles-exp" class="lane-link">
+          <path d="M90 510 L90 90 L510 90" fill="none" stroke="#d8c79b" stroke-width="26" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+          <path d="M90 510 L90 90 L510 90" fill="none" stroke="#ff8a4c" stroke-width="4" stroke-linejoin="round" opacity=".9"/>
+        </a>
+        <a href="#roles-gold" class="lane-link">
+          <path d="M90 510 L510 510 L510 90" fill="none" stroke="#d8c79b" stroke-width="26" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
+          <path d="M90 510 L510 510 L510 90" fill="none" stroke="#f4c04e" stroke-width="4" stroke-linejoin="round" opacity=".9"/>
+        </a>
+        <a href="#roles-mid" class="lane-link">
+          <path d="M90 510 L510 90" fill="none" stroke="#d8c79b" stroke-width="26" stroke-linecap="round" opacity=".9"/>
+          <path d="M90 510 L510 90" fill="none" stroke="#6aa8ff" stroke-width="4" opacity=".9"/>
+        </a>
+
+        <!-- objectives -->
+        <a href="#timers" class="lane-link">
+          <circle cx="168" cy="190" r="30" fill="#0d2f36" stroke="#8be3ee" stroke-width="3"/>
+          <ellipse cx="168" cy="192" rx="15" ry="11" fill="#4fd1a1"/><circle cx="185" cy="188" r="5" fill="#4fd1a1"/>
+          <path d="M160 186 h16 M158 194 h20" stroke="#0d2f36" stroke-width="2"/>
+          <circle cx="432" cy="410" r="34" fill="#2a1630" stroke="#c08bff" stroke-width="3"/>
+          <path d="M418 420 L424 396 L432 410 L440 396 L446 420 Z" fill="#c08bff"/>
+          <circle cx="432" cy="414" r="4" fill="#2a1630"/>
+        </a>
+
+        <!-- towers -->
+        <g fill="#7fb2ff" stroke="#0a221b" stroke-width="3">
+          <rect x="80" y="370" width="20" height="20" rx="4" transform="rotate(45 90 380)"/><rect x="80" y="240" width="20" height="20" rx="4" transform="rotate(45 90 250)"/>
+          <rect x="210" y="500" width="20" height="20" rx="4" transform="rotate(45 220 510)"/><rect x="340" y="500" width="20" height="20" rx="4" transform="rotate(45 350 510)"/>
+          <rect x="180" y="400" width="20" height="20" rx="4" transform="rotate(45 190 410)"/><rect x="240" y="340" width="20" height="20" rx="4" transform="rotate(45 250 350)"/>
+        </g>
+        <g fill="#ff7a85" stroke="#0a221b" stroke-width="3">
+          <rect x="500" y="210" width="20" height="20" rx="4" transform="rotate(45 510 220)"/><rect x="500" y="340" width="20" height="20" rx="4" transform="rotate(45 510 350)"/>
+          <rect x="370" y="80" width="20" height="20" rx="4" transform="rotate(45 380 90)"/><rect x="240" y="80" width="20" height="20" rx="4" transform="rotate(45 250 90)"/>
+          <rect x="400" y="180" width="20" height="20" rx="4" transform="rotate(45 410 190)"/><rect x="340" y="240" width="20" height="20" rx="4" transform="rotate(45 350 250)"/>
+        </g>
+
+        <!-- bases -->
+        <circle cx="90" cy="510" r="52" fill="#2f7bff" opacity=".35" filter="url(#glow)"/>
+        <circle cx="90" cy="510" r="32" fill="#2f7bff" stroke="#cfe0ff" stroke-width="4"/>
+        <circle cx="510" cy="90" r="52" fill="#ff4d5e" opacity=".35" filter="url(#glow)"/>
+        <circle cx="510" cy="90" r="32" fill="#ff4d5e" stroke="#ffd6db" stroke-width="4"/>
+
+        <!-- minion waves -->
+        <g id="minions">
+          <g fill="#cfe0ff">
+            <circle r="5"><animateMotion dur="8s" repeatCount="indefinite" path="M90 510 L300 300"/><animate attributeName="opacity" values="0;1;1;0" dur="8s" repeatCount="indefinite"/></circle>
+            <circle r="5"><animateMotion dur="8s" begin="-.5s" repeatCount="indefinite" path="M90 510 L300 300"/><animate attributeName="opacity" values="0;1;1;0" dur="8s" begin="-.5s" repeatCount="indefinite"/></circle>
+            <circle r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M90 510 L90 90"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" repeatCount="indefinite"/></circle>
+            <circle r="5"><animateMotion dur="9s" begin="-.6s" repeatCount="indefinite" path="M90 510 L90 90"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" begin="-.6s" repeatCount="indefinite"/></circle>
+            <circle r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M90 510 L510 510"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" repeatCount="indefinite"/></circle>
+            <circle r="5"><animateMotion dur="9s" begin="-.6s" repeatCount="indefinite" path="M90 510 L510 510"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" begin="-.6s" repeatCount="indefinite"/></circle>
+          </g>
+          <g fill="#ffd6db">
+            <circle r="5"><animateMotion dur="8s" repeatCount="indefinite" path="M510 90 L300 300"/><animate attributeName="opacity" values="0;1;1;0" dur="8s" repeatCount="indefinite"/></circle>
+            <circle r="5"><animateMotion dur="8s" begin="-.5s" repeatCount="indefinite" path="M510 90 L300 300"/><animate attributeName="opacity" values="0;1;1;0" dur="8s" begin="-.5s" repeatCount="indefinite"/></circle>
+            <circle r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M510 90 L90 90"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" repeatCount="indefinite"/></circle>
+            <circle r="5"><animateMotion dur="9s" begin="-.6s" repeatCount="indefinite" path="M510 90 L90 90"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" begin="-.6s" repeatCount="indefinite"/></circle>
+            <circle r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M510 90 L510 510"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" repeatCount="indefinite"/></circle>
+            <circle r="5"><animateMotion dur="9s" begin="-.6s" repeatCount="indefinite" path="M510 90 L510 510"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" begin="-.6s" repeatCount="indefinite"/></circle>
+          </g>
+        </g>
+
+        <!-- labels -->
+        <g class="map-label">
+          <text x="58" y="300" transform="rotate(-90 58 300)" text-anchor="middle">EXP lane</text>
+          <text x="300" y="552" text-anchor="middle">Gold lane</text>
+          <text x="232" y="262" transform="rotate(-45 232 262)" text-anchor="middle">Mid lane</text>
+          <text x="168" y="240" text-anchor="middle">Turtle</text>
+          <text x="432" y="466" text-anchor="middle">Lord</text>
+          <text x="345" y="355" transform="rotate(42 345 355)" text-anchor="middle" class="river">River</text>
+          <text x="420" y="300" text-anchor="middle" class="jg">Jungle</text>
+          <text x="180" y="300" text-anchor="middle" class="jg">Jungle</text>
+          <text x="90" y="572" text-anchor="middle" class="base">Blue base</text>
+          <text x="510" y="40" text-anchor="middle" class="base">Red base</text>
+        </g>
+      </svg>
+      <figcaption class="en">Simplified diagram, not the exact in-game layout.</figcaption>
+      <figcaption class="id">Diagram sederhana, bukan layout persis di dalam game.</figcaption>
+    </figure>
   </div>
 
-  <div class="callout" id="homeMetaNote"></div>
-
-  <h2 class="en">Learning path</h2><h2 class="id">Jalur belajar</h2>
-  <p class="en muted">Read in this order if you are new. If you are already Mythic, skip to Macro, Decisions and the Quiz.</p>
-  <p class="id muted">Baca dengan urutan ini kalau kamu baru. Kalau sudah Mythic, langsung ke Macro, Keputusan, dan Quiz.</p>
-  <div class="grid grid-3">
-    <a class="card tile" href="#basics"><h3>1 · <span class="en">Basics</span><span class="id">Dasar</span></h3><p class="en">Map, lanes, objectives, battle spells, gold and EXP, glossary.</p><p class="id">Map, lane, objektif, battle spell, gold dan EXP, glosarium.</p></a>
-    <a class="card tile" href="#roles"><h3>2 · Role<span class="en">s</span></h3><p class="en">Jungle, Mid, Roam, EXP, Gold: the job of each, phase by phase.</p><p class="id">Jungle, Mid, Roam, EXP, Gold: tugas masing-masing, per fase.</p></a>
-    <a class="card tile" href="#macro"><h3>3 · Macro</h3><p class="en">Early → mid → late game: rotations, waves, objectives, tempo.</p><p class="id">Early → mid → late game: rotasi, wave, objektif, tempo.</p></a>
-    <a class="card tile" href="#draft"><h3>4 · Draft</h3><p class="en">Bans, pick order, flex picks, counter-picking.</p><p class="id">Ban, urutan pick, flex pick, counter-pick.</p></a>
-    <a class="card tile" href="#comps"><h3>5 · <span class="en">Team composition</span><span class="id">Komposisi tim</span></h3><p class="en">Six archetypes, their win conditions and how to beat them.</p><p class="id">Enam arketipe, win condition, dan cara mengalahkannya.</p></a>
-    <a class="card tile" href="#decisions"><h3>6 · <span class="en">Decision making</span><span class="id">Pengambilan keputusan</span></h3><p class="en">A repeatable checklist for every moment of the game.</p><p class="id">Checklist yang bisa diulang untuk setiap momen game.</p></a>
-    <a class="card tile" href="#improve"><h3>7 · <span class="en">Improve</span><span class="id">Berkembang</span></h3><p class="en">Hero pool, replay review, communication, tilt.</p><p class="id">Hero pool, review replay, komunikasi, tilt.</p></a>
+  <div class="meta-band">
+    <div class="meta-head">
+      <h2 class="en">Strongest right now</h2><h2 class="id">Terkuat saat ini</h2>
+      <p id="homeMetaNote" class="muted"></p>
+    </div>
+    <div class="meta-row" id="metaRow"></div>
   </div>
 
-  <h2 class="en">Tools</h2><h2 class="id">Alat</h2>
-  <div class="grid grid-3">
-    <a class="card tile" href="#tierlist"><h3>Tier List</h3><p class="en">Ranked and pro views, per lane, with sources. Editable.</p><p class="id">Tampilan ranked dan pro, per lane, dengan sumber. Bisa diedit.</p></a>
-    <a class="card tile" href="#draftsim"><h3><span class="en">Draft simulator</span><span class="id">Simulasi draft</span></h3><p class="en">Practise pick/ban order and get composition warnings.</p><p class="id">Latihan urutan pick/ban dan dapat peringatan komposisi.</p></a>
-    <a class="card tile" href="#counters"><h3><span class="en">Counters & synergy</span><span class="id">Counter & sinergi</span></h3><p class="en">Who beats whom, and why (by mechanic).</p><p class="id">Siapa mengalahkan siapa, dan kenapa (berdasarkan mekanik).</p></a>
-    <a class="card tile" href="#quiz"><h3><span class="en">Decision quiz</span><span class="id">Quiz keputusan</span></h3><p class="en">12 real-game situations with explained answers.</p><p class="id">12 situasi game nyata dengan pembahasan.</p></a>
-    <a class="card tile" href="#timers"><h3><span class="en">Objective timers</span><span class="id">Timer objektif</span></h3><p class="en">Spawn times cheat sheet + a live respawn tracker.</p><p class="id">Contekan waktu spawn + pelacak respawn live.</p></a>
+  <h2 class="sec-title en">Learning path</h2><h2 class="sec-title id">Jalur belajar</h2>
+  <p class="en muted">New? Follow it in order. Already Mythic? Jump to Macro, Decisions and the Quiz.</p>
+  <p class="id muted">Baru mulai? Ikuti urutannya. Sudah Mythic? Langsung ke Macro, Keputusan, dan Quiz.</p>
+  <ol class="path">
+    <li><a href="#basics"><b><span class="en">Basics</span><span class="id">Dasar</span></b><span class="en">Map, objectives, spells</span><span class="id">Map, objektif, spell</span></a></li>
+    <li><a href="#roles"><b>Role<span class="en">s</span></b><span class="en">Five jobs, phase by phase</span><span class="id">Lima tugas, per fase</span></a></li>
+    <li><a href="#macro"><b>Macro</b><span class="en">Early → late game</span><span class="id">Early → late game</span></a></li>
+    <li><a href="#draft"><b>Draft</b><span class="en">Bans, picks, counters</span><span class="id">Ban, pick, counter</span></a></li>
+    <li><a href="#comps"><b><span class="en">Team comp</span><span class="id">Komposisi</span></b><span class="en">Six ways to win</span><span class="id">Enam cara menang</span></a></li>
+    <li><a href="#decisions"><b><span class="en">Decisions</span><span class="id">Keputusan</span></b><span class="en">A checklist for every moment</span><span class="id">Checklist tiap momen</span></a></li>
+    <li><a href="#improve"><b><span class="en">Improve</span><span class="id">Berkembang</span></b><span class="en">Hero pool, replays, tilt</span><span class="id">Hero pool, replay, tilt</span></a></li>
+  </ol>
+
+  <h2 class="sec-title en">Pick your role</h2><h2 class="sec-title id">Pilih role-mu</h2>
+  <div class="role-row">
+    <a class="role-card jungle" href="#roles-jungle"><b>Jungle</b><span class="en">Sets the tempo, owns Turtle and Lord.</span><span class="id">Pengatur tempo, pemilik Turtle dan Lord.</span></a>
+    <a class="role-card mid" href="#roles-mid"><b>Mid</b><span class="en">Push, then move. The second rotator.</span><span class="id">Push, lalu gerak. Rotator kedua.</span></a>
+    <a class="role-card roam" href="#roles-roam"><b>Roam</b><span class="en">The team's eyes and shield.</span><span class="id">Mata dan perisai tim.</span></a>
+    <a class="role-card exp" href="#roles-exp"><b>EXP</b><span class="en">Wins the island, then splits or flanks.</span><span class="id">Menang di pulau, lalu split atau flank.</span></a>
+    <a class="role-card gold" href="#roles-gold"><b>Gold</b><span class="en">The late-game engine.</span><span class="id">Mesin late game.</span></a>
+  </div>
+
+  <h2 class="sec-title en">Practice tools</h2><h2 class="sec-title id">Alat latihan</h2>
+  <div class="tool-grid">
+    <a class="tool" href="#tierlist">
+      <div class="tool-pv tiers"><i style="--w:92%;--c:var(--tS)">S</i><i style="--w:74%;--c:var(--tA)">A</i><i style="--w:55%;--c:var(--tB)">B</i></div>
+      <b>Tier list</b><span class="en">Ranked and pro views per lane, with sources. Editable.</span><span class="id">Tampilan ranked dan pro per lane, dengan sumber. Bisa diedit.</span>
+    </a>
+    <a class="tool" href="#draftsim">
+      <div class="tool-pv draft"><span class="b">Blue</span><span class="vs">vs</span><span class="r">Red</span></div>
+      <b><span class="en">Draft simulator</span><span class="id">Simulasi draft</span></b><span class="en">Practise pick/ban and get composition warnings.</span><span class="id">Latihan pick/ban dan dapat peringatan komposisi.</span>
+    </a>
+    <a class="tool" href="#counters">
+      <div class="tool-pv ctr">Minsitthar <em>⟶</em> Fanny</div>
+      <b><span class="en">Counters & synergy</span><span class="id">Counter & sinergi</span></b><span class="en">Who beats whom, explained by mechanics.</span><span class="id">Siapa mengalahkan siapa, dijelaskan lewat mekanik.</span>
+    </a>
+    <a class="tool" href="#quiz">
+      <div class="tool-pv quiz"><span>8:10 · Lord</span><span class="ok">Push tower first</span></div>
+      <b><span class="en">Decision quiz</span><span class="id">Quiz keputusan</span></b><span class="en">12 game situations with explained answers.</span><span class="id">12 situasi game dengan pembahasan.</span>
+    </a>
+    <a class="tool" href="#timers">
+      <div class="tool-pv timer"><span>02:00 <small>Turtle</small></span><span>08:00 <small>Lord</small></span></div>
+      <b><span class="en">Objective timers</span><span class="id">Timer objektif</span></b><span class="en">Spawn cheat sheet and a live respawn tracker.</span><span class="id">Contekan spawn dan pelacak respawn live.</span>
+    </a>
   </div>
 </section>
 

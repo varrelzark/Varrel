@@ -39,7 +39,10 @@
   var PAGES = ["home", "basics", "roles", "macro", "draft", "comps", "decisions", "improve", "tierlist", "draftsim", "counters", "quiz", "timers"];
   function route() {
     var h = (location.hash || "#home").slice(1);
+    var sub = null;
+    if (/^roles-(jungle|mid|roam|exp|gold)$/.test(h)) { sub = h.slice(6); h = "roles"; }
     if (PAGES.indexOf(h) < 0) h = "home";
+    if (sub) { var tb = $('[data-tabs="roles"] [data-tab="' + sub + '"]'); if (tb) tb.click(); }
     $$(".page").forEach(function (p) { p.classList.toggle("active", p.id === "page-" + h); });
     $$("#nav a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + h); });
     $("#nav").classList.remove("open");
@@ -72,7 +75,17 @@
       bi("updated " + TL.updated + ", patch " + TL.patch + ". ", "diperbarui " + TL.updated + ", patch " + TL.patch + ". ") +
       bi(TL.nextChange.en, TL.nextChange.id);
   }
-  $("#homeMetaNote").innerHTML = metaNote() + ' <a href="#tierlist">' + bi("See the tier list →", "Lihat tier list →") + "</a>";
+  $("#homeMetaNote").innerHTML = bi("Ranked S-tier per lane · patch " + TL.patch.split(" ")[0] + " · updated " + TL.updated + ". ", "S-tier ranked per lane · patch " + TL.patch.split(" ")[0] + " · diperbarui " + TL.updated + ". ") +
+    bi(TL.nextChange.en, TL.nextChange.id);
+  function renderMetaRow() {
+    $("#metaRow").innerHTML = LANES.map(function (l) {
+      var s = (tierData.ranked[l].S || []);
+      var top = s[0] ? s[0].hero : "—";
+      var rest = s.slice(1).map(function (e) { return e.hero; }).join(", ");
+      return '<a class="meta-cell" href="#tierlist"><span class="lane ' + l + '">' + LANE_LABEL[l] + '</span><span class="hero">' + esc(top) + "</span>" +
+        (rest ? "<small>+ " + esc(rest) + "</small>" : "") + "</a>";
+    }).join("");
+  }
   $("#tierMeta").innerHTML = metaNote() + (store(TL_KEY) ? "<br><b>" + bi("You are viewing your locally edited version.", "Kamu melihat versi yang kamu edit sendiri (lokal).") + "</b>" : "");
   $("#tierMethod").innerHTML = bi(TL.method.en, TL.method.id);
   $("#tierSources").innerHTML = TL.sources.map(function (s) {
@@ -108,6 +121,7 @@
       "</div></div>" : "";
     $("#tierEditor").hidden = !editing;
     renderRolePicks();
+    renderMetaRow();
   }
 
   $$("#tierViewTabs button").forEach(function (b) {
