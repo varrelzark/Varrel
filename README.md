@@ -14,6 +14,5 @@ A bilingual (English / Bahasa Indonesia) study site for Mobile Legends: Bang Ban
 | Counters & synergy | `js/counters.js` |
 | Quiz scenarios | `js/scenarios.js` |
 
-The old *Kenali Tubuhku 3D* page now lives in `kenali-tubuhku/`.
 
 Fan-made; not affiliated with Moonton.
