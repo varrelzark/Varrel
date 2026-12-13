@@ -23,6 +23,26 @@
     } catch (e) { return null; }
   }
 
+  /* ---------------- hero tokens (original monograms; optional user images) ---------------- */
+  var ROLE_COL = { Tank: "#5aa9ff", Fighter: "#ff8a4c", Assassin: "#4fd1a1", Mage: "#c08bff", Marksman: "#f4c04e", Support: "#ff7ab8" };
+  function initials(name) {
+    var parts = String(name).split(/[\s.\-']+/).filter(Boolean);
+    if (parts.length > 1) return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+    return name.charAt(0).toUpperCase() + name.charAt(1).toLowerCase();
+  }
+  function ava(name, cls) {
+    var h = HERO_BY_NAME[name], img = (window.HERO_IMAGES || {})[name];
+    var c = (h && ROLE_COL[h.roles[0]]) || "#9dbdb2";
+    var c2 = (h && h.roles[1] && ROLE_COL[h.roles[1]]) || c;
+    return '<span class="ava' + (cls ? " " + cls : "") + (img ? " has-img" : "") + '" style="--c:' + c + ";--c2:" + c2 + '" title="' + esc(name + (h ? " · " + h.roles.join("/") : "")) + '" aria-hidden="true">' +
+      (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : "<b>" + esc(initials(name)) + "</b>") + "</span>";
+  }
+  function avaLegend() {
+    return '<div class="ava-legend">' + Object.keys(ROLE_COL).map(function (k) {
+      return '<span><i style="background:' + ROLE_COL[k] + '"></i>' + k + "</span>";
+    }).join("") + '<span class="muted">' + bi("Token colour = main role / second role", "Warna token = role utama / role kedua") + "</span></div>";
+  }
+
   /* ---------------- language ---------------- */
   function setLang(l) {
     document.documentElement.setAttribute("data-lang", l);
@@ -36,7 +56,7 @@
   });
 
   /* ---------------- router ---------------- */
-  var PAGES = ["home", "basics", "roles", "macro", "draft", "comps", "decisions", "improve", "tierlist", "draftsim", "counters", "quiz", "timers"];
+  var PAGES = ["home", "basics", "roles", "macro", "draft", "comps", "decisions", "improve", "tierlist", "draftsim", "counters", "quiz", "timers", "items", "tactics"];
   function route() {
     var h = (location.hash || "#home").slice(1);
     var sub = null;
@@ -82,7 +102,7 @@
       var s = (tierData.ranked[l].S || []);
       var top = s[0] ? s[0].hero : "—";
       var rest = s.slice(1).map(function (e) { return e.hero; }).join(", ");
-      return '<a class="meta-cell" href="#tierlist"><span class="lane ' + l + '">' + LANE_LABEL[l] + '</span><span class="hero">' + esc(top) + "</span>" +
+      return '<a class="meta-cell" href="#tierlist"><span class="lane ' + l + '">' + LANE_LABEL[l] + '</span><span class="hero">' + (s[0] ? ava(top, "md") : "") + esc(top) + "</span>" +
         (rest ? "<small>+ " + esc(rest) + "</small>" : "") + "</a>";
     }).join("");
   }
@@ -94,14 +114,14 @@
 
   function heroChip(entry, tier, i) {
     var basis = (entry.basis || "").split("").map(function (b) { return '<span class="basis ' + b + '">' + b + "</span>"; }).join("");
-    var html = '<div class="hero-chip"><div class="name">' + esc(entry.hero) + " " + basis + "</div>";
+    var html = '<div class="hero-chip">' + ava(entry.hero, "lg") + '<div class="hc-body"><div class="name">' + esc(entry.hero) + " " + basis + "</div>";
     if (entry.en || entry.id) html += '<div class="note">' + bi(entry.en || "", entry.id || entry.en || "") + "</div>";
     if (editing) {
       html += '<div class="edit-row"><select data-move="' + tier + ":" + i + '">' +
         ["S", "A", "B", "C"].map(function (t) { return "<option" + (t === tier ? " selected" : "") + ">" + t + "</option>"; }).join("") +
         '</select><button class="btn danger" data-del="' + tier + ":" + i + '">✕</button></div>';
     }
-    return html + "</div>";
+    return html + "</div></div>";
   }
 
   function renderTier() {
@@ -114,10 +134,10 @@
         (arr.length ? arr.map(function (e, i) { return heroChip(e, t, i); }).join("") : '<span class="muted">—</span>') +
         "</div></div>";
     });
-    $("#tierRows").innerHTML = rows;
+    $("#tierRows").innerHTML = avaLegend() + rows;
     $("#proBans").innerHTML = tierView === "pro" && TL.proBans ?
       '<div class="card"><h3>' + bi("Pro ban priority (all lanes)", "Prioritas ban pro (semua lane)") + '</h3><div class="ban-strip">' +
-      TL.proBans.map(function (b) { return '<div class="hero-chip"><div class="name">⛔ ' + esc(b.hero) + '</div><div class="note">' + bi(b.en, b.id) + "</div></div>"; }).join("") +
+      TL.proBans.map(function (b) { return '<div class="hero-chip">' + ava(b.hero, "lg ban") + '<div class="hc-body"><div class="name">' + esc(b.hero) + '</div><div class="note">' + bi(b.en, b.id) + "</div></div></div>"; }).join("") +
       "</div></div>" : "";
     $("#tierEditor").hidden = !editing;
     renderRolePicks();
@@ -202,7 +222,7 @@
       var html = ["S", "A"].map(function (t) {
         var arr = list[t] || [];
         if (!arr.length) return "";
-        return "<p><b>" + t + ":</b> " + arr.map(function (e) { return esc(e.hero); }).join(", ") + "</p>";
+        return '<div class="pick-row"><b class="pick-tier t' + t + '">' + t + "</b>" + arr.map(function (e) { return '<span class="pick">' + ava(e.hero, "md") + esc(e.hero) + "</span>"; }).join("") + "</div>";
       }).join("");
       el.innerHTML = html + '<p class="muted">' + bi("Ranked view, patch " + TL.patch + ". ", "Tampilan ranked, patch " + TL.patch + ". ") +
         '<a href="#tierlist">' + bi("Full tier list →", "Tier list lengkap →") + "</a></p>";
@@ -338,7 +358,7 @@
 
   function slotHTML(name, kind, current) {
     return '<div class="slot ' + (name ? "filled " : "") + (kind === "ban" && name ? "ban " : "") + (current ? "current" : "") + '">' +
-      (name ? esc(name) : '<small class="muted">' + (kind === "ban" ? "ban" : "pick") + "</small>") + "</div>";
+      (name ? '<span class="slot-hero">' + ava(name, kind === "ban" ? "sm ban" : "md") + "<span>" + esc(name) + "</span></span>" : '<small class="muted">' + (kind === "ban" ? "ban" : "pick") + "</small>") + "</div>";
   }
 
   function renderDraft() {
@@ -373,8 +393,8 @@
       return (!q || h.name.toLowerCase().indexOf(q) >= 0) && (!role || h.roles.indexOf(role) >= 0) && (!lane || h.lanes.indexOf(lane) >= 0);
     }).map(function (h) {
       var taken = draft.steps.indexOf(h.name) >= 0;
-      return '<button data-hero="' + esc(h.name) + '"' + (taken || done ? " disabled" : "") + ">" + esc(h.name) +
-        '<span class="r">' + esc(h.roles.join("/")) + " · " + h.lanes.map(function (l) { return LANE_LABEL[l]; }).join("/") + "</span></button>";
+      return '<button data-hero="' + esc(h.name) + '"' + (taken || done ? " disabled" : "") + ">" + ava(h.name, "md") + '<span class="pn">' + esc(h.name) +
+        '<span class="r">' + esc(h.roles.join("/")) + " · " + h.lanes.map(function (l) { return LANE_LABEL[l]; }).join("/") + "</span></span></button>";
     }).join("");
   }
 
@@ -392,12 +412,12 @@
   /* ---------------- counters ---------------- */
   var counterNames = Object.keys(window.COUNTERS).sort();
   $("#counterList").innerHTML = window.HEROES.map(function (h) { return '<option value="' + esc(h.name) + '">'; }).join("");
-  $("#counterChips").innerHTML = counterNames.map(function (n) { return '<button data-c="' + esc(n) + '">' + esc(n) + "</button>"; }).join("");
+  $("#counterChips").innerHTML = counterNames.map(function (n) { return '<button data-c="' + esc(n) + '">' + ava(n, "sm") + esc(n) + "</button>"; }).join("");
 
   function listBlock(title, rows) {
     if (!rows || !rows.length) return "";
     return '<div class="card"><h3>' + title + '</h3><ul class="mlist">' + rows.map(function (r) {
-      return "<li><b>" + esc(r[0]) + "</b> · " + bi(r[1], r[2]) + "</li>";
+      return '<li>' + ava(r[0], "md") + "<div><b>" + esc(r[0]) + "</b><br>" + bi(r[1], r[2]) + "</div></li>";
     }).join("") + "</ul></div>";
   }
 
@@ -405,8 +425,8 @@
     $$("#counterChips button").forEach(function (b) { b.classList.toggle("on", b.dataset.c === name); });
     var h = HERO_BY_NAME[name], c = window.COUNTERS[name];
     if (!h) { $("#counterResult").innerHTML = ""; return; }
-    var head = '<div class="card"><h2 style="margin:0">' + esc(name) + "</h2><p class=\"muted\" style=\"margin:4px 0 0\">" + esc(h.roles.join(" / ")) + " · " +
-      h.lanes.map(function (l) { return '<span class="lane ' + l + '">' + LANE_LABEL[l] + "</span>"; }).join(" ") + "</p></div>";
+    var head = '<div class="card counter-head">' + ava(name, "xl") + '<div><h2 style="margin:0">' + esc(name) + "</h2><p class=\"muted\" style=\"margin:4px 0 0\">" + esc(h.roles.join(" / ")) + " · " +
+      h.lanes.map(function (l) { return '<span class="lane ' + l + '">' + LANE_LABEL[l] + "</span>"; }).join(" ") + "</p></div></div>";
     // reverse lookup: heroes this hero is listed as a counter for
     var reverse = [];
     counterNames.forEach(function (other) {
@@ -555,6 +575,191 @@
     tickTimers();
   };
   setInterval(tickTimers, 250);
+
+  /* ---------------- maps ---------------- */
+  function mapSVG(opts, label) {
+    return '<svg viewBox="0 0 1000 1000" class="mlmap" role="img" aria-label="' + esc(label) + '">' + window.MLMap.svg(opts) + "</svg>";
+  }
+  if ($("#homeMap")) $("#homeMap").innerHTML = mapSVG({ hotspots: true, minions: true }, "Map overview: tap a lane to open its role guide");
+
+  var SPOTS = {
+    "lane-exp": [["EXP lane", "Solo lane for fighters and tanks; both EXP laners meet here. Hold the wave alone and be ready for the first Turtle, whose pit is on this side of the river."],
+      ["EXP lane", "Lane solo untuk fighter dan tank; kedua EXP laner bertemu di sini. Tahan wave sendirian dan siap untuk Turtle pertama, pit-nya di sisi river ini."], "#roles-exp"],
+    "lane-mid": [["Mid lane", "Shortest lane, between both jungles. Mages clear the wave fast, then rotate to whichever side has the next fight or objective."],
+      ["Mid lane", "Lane terpendek, di antara kedua jungle. Mage clear wave dengan cepat, lalu rotasi ke sisi yang punya fight atau objektif berikutnya."], "#roles-mid"],
+    "lane-gold": [["Gold lane", "The marksman's farm lane; both Gold laners meet here. Stay alive, farm, and hit turrets when the enemy roamer shows up elsewhere."],
+      ["Gold lane", "Lane farm marksman; kedua Gold laner bertemu di sini. Tetap hidup, farm, dan pukul turret saat roamer lawan terlihat di tempat lain."], "#roles-gold"],
+    river: [["River", "Splits the map in half. Both objective pits and the river creeps sit in it. Whoever controls the river before a spawn usually gets the objective."],
+      ["River", "Membelah map jadi dua. Kedua pit objektif dan creep river ada di sini. Yang menguasai river sebelum spawn biasanya mendapat objektifnya."]],
+    turtle: [["Turtle", "First spawn 2:00 in the EXP-side pit. Team gold + EXP and a shield. Jungler, roamer and mid should be there before it spawns."],
+      ["Turtle", "Spawn pertama 2:00 di pit sisi EXP. Gold + EXP tim dan shield. Jungler, roamer, dan mid sebaiknya sudah di sana sebelum spawn."]],
+    lord: [["Lord", "Spawns 8:00. Pushes a lane for the team that kills it. Late game: Lord + a won fight usually ends the game."],
+      ["Lord", "Spawn 8:00. Mendorong lane untuk tim yang membunuhnya. Late game: Lord + menang fight biasanya mengakhiri game."]],
+    crab: [["Lithowanderer", "Small river creep worth gold/EXP; a reason to fight for river control early. Its exact reward changes by patch."],
+      ["Lithowanderer", "Creep kecil di river yang memberi gold/EXP; alasan untuk berebut kontrol river di awal. Hadiah persisnya berubah tiap patch."]],
+    buff: [["Buff camps", "Each jungle has two buffs, orange (red buff) and purple (blue buff). The jungler's route starts at one of them. Stealing the enemy's buff slows their jungler."],
+      ["Camp buff", "Tiap jungle punya dua buff, oranye (red buff) dan ungu (blue buff). Rute jungler dimulai dari salah satunya. Mencuri buff lawan memperlambat jungler mereka."]],
+    camp: [["Small camps", "Extra gold and EXP for the jungler between buffs. Laners and roamers should leave them to the jungler early on."],
+      ["Camp kecil", "Gold dan EXP tambahan untuk jungler di antara buff. Laner dan roamer sebaiknya tidak mengambilnya di awal game."]],
+    turret: [["Turrets", "Three per lane: outer, inner and base turret. Outer turrets are the early goals; each one you take opens that part of the enemy jungle."],
+      ["Turret", "Tiga per lane: outer, inner, dan base turret. Outer turret adalah target awal; setiap turret yang diambil membuka bagian jungle lawan itu."]],
+    "base-blue": [["Your base", "Respawn point and healing fountain. Defend here only when you cannot win anywhere else."],
+      ["Base kita", "Titik respawn dan fountain penyembuh. Bertahan di sini hanya kalau tidak bisa menang di tempat lain."]],
+    "base-red": [["Enemy base", "Destroy the enemy crystal to win. You must break through at least one lane's turrets to reach it."],
+      ["Base lawan", "Hancurkan crystal lawan untuk menang. Kamu harus menembus turret minimal satu lane untuk mencapainya."]]
+  };
+  function spotInfo(key) {
+    var s = SPOTS[key];
+    if (!s) return;
+    $("#basicsMapInfo").innerHTML = '<h3>' + bi(s[0][0], s[1][0]) + "</h3><p>" + bi(s[0][1], s[1][1]) + "</p>" +
+      (s[2] ? '<p><a href="' + s[2] + '">' + bi("Open the role guide →", "Buka panduan role →") + "</a></p>" : "") +
+      '<div class="spot-list">' + Object.keys(SPOTS).map(function (k) {
+        return '<button data-spotbtn="' + k + '" class="' + (k === key ? "on" : "") + '">' + bi(SPOTS[k][0][0], SPOTS[k][1][0]) + "</button>";
+      }).join("") + "</div>" +
+      '<p class="muted small">' + bi("Lanes, pits and spawn times are verified; jungle camp positions are approximate.", "Lane, pit, dan waktu spawn sudah dicek; posisi camp jungle perkiraan.") + "</p>";
+    $$("#basicsMap [data-spot]").forEach(function (g) { g.classList.toggle("spot-on", g.dataset.spot === key); });
+  }
+  if ($("#basicsMap")) {
+    $("#basicsMap").innerHTML = mapSVG({ labels: true }, "Interactive map: tap a lane, pit, camp or turret");
+    $("#basicsMap").addEventListener("click", function (e) {
+      var g = e.target.closest("[data-spot]");
+      if (g) spotInfo(g.dataset.spot);
+    });
+    $("#basicsMapInfo").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-spotbtn]");
+      if (b) spotInfo(b.dataset.spotbtn);
+    });
+    spotInfo("turtle");
+  }
+
+  /* ---------------- playbooks & tactics board ---------------- */
+  $$(".pb-mount").forEach(function (el) {
+    var ids = el.dataset.pb === "all" ? null : el.dataset.pb.split(",");
+    window.Playbook.mount(el, { ids: ids, focus: el.dataset.focus || null });
+  });
+  if ($("#freeBoard")) window.Board.mount($("#freeBoard"));
+  if ($("#buildHelper")) window.BuildHelper.render($("#buildHelper"));
+
+  /* ---------------- draft order diagram ---------------- */
+  function draftOrder(fmtKey) {
+    var f = FORMATS[fmtKey], html = "", phase = null, n = 0;
+    f.forEach(function (st, i) {
+      var round = fmtKey === "tournament" ? (i >= 12 ? 2 : 1) : 0;
+      var ph = st[1] + round;
+      if (ph !== phase) {
+        if (phase !== null) html += "</div></div>";
+        phase = ph;
+        var lbl = st[1] === "ban" ? bi("Ban phase", "Fase ban") : bi("Pick phase", "Fase pick");
+        html += '<div class="do-phase ' + st[1] + '"><div class="do-lbl">' + lbl + (round ? " " + round : "") + '</div><div class="do-row">';
+      }
+      html += '<span class="do-step ' + st[0] + " " + st[1] + '" title="' + (st[0] === "B" ? "Blue" : "Red") + " " + st[1] + '"><b>' + (i + 1) + "</b>" + (st[0] === "B" ? "B" : "R") + "</span>";
+    });
+    return html + "</div></div>";
+  }
+  function renderDraftOrder(k) {
+    var box = $("#draftOrderViz");
+    if (!box) return;
+    box.innerHTML = '<div class="seg do-switch"><button data-do="tournament" class="' + (k === "tournament" ? "on" : "") + '">' + bi("Tournament", "Turnamen") + '</button><button data-do="ranked" class="' + (k === "ranked" ? "on" : "") + '">Ranked (10 bans)</button></div>' +
+      '<div class="do-wrap">' + draftOrder(k) + "</div>" +
+      '<p class="muted small">' + bi("Blue = first-pick side, red = second. Outlined = ban, filled = pick. After the first pick, each side picks two in a row (R-R, B-B), so plan your picks in pairs.",
+        "Biru = sisi first pick, merah = sisi kedua. Bergaris = ban, penuh = pick. Setelah first pick, tiap sisi pick dua berturut-turut (R-R, B-B), jadi rencanakan pick berpasangan.") + "</p>";
+  }
+  if ($("#draftOrderViz")) {
+    renderDraftOrder("tournament");
+    $("#draftOrderViz").addEventListener("click", function (e) { var b = e.target.closest("[data-do]"); if (b) renderDraftOrder(b.dataset.do); });
+  }
+
+  /* ---------------- team comp formations ---------------- */
+  var FORMS = [
+    { // teamfight / wombo
+      blue: { R: [640, 820], J: [600, 770], E: [585, 860], M: [530, 820], G: [500, 870] },
+      red: { R: [770, 690], J: [740, 640], E: [805, 640], M: [720, 590], G: [690, 560] },
+      arrows: [{ from: [640, 820], to: [745, 690], c: "y" }, { from: [530, 820], to: [700, 650], c: "b", dash: true }],
+      zones: [{ at: [745, 640], r: 95, c: "y", label: "AoE" }]
+    },
+    { // dive
+      blue: { J: [880, 450], E: [600, 520], R: [600, 700], M: [540, 640], G: [500, 700] },
+      red: { R: [700, 620], E: [730, 570], J: [770, 500], M: [800, 430], G: [840, 400] },
+      arrows: [{ from: [880, 450], to: [845, 410], c: "y" }, { from: [600, 520], via: [700, 440], to: [795, 425], c: "y" }],
+      zones: [{ at: [820, 415], r: 70, c: "r", label: "backline" }]
+    },
+    { // protect the carry
+      blue: { G: [470, 800], R: [550, 740], E: [560, 800], J: [500, 730], M: [440, 740] },
+      red: { J: [650, 640], E: [680, 700], R: [700, 620], M: [740, 650], G: [760, 590] },
+      arrows: [{ from: [470, 800], to: [640, 650], c: "b", dash: true }, { from: [550, 740], to: [620, 680], c: "w" }],
+      zones: [{ at: [490, 770], r: 95, c: "b", label: "peel" }]
+    },
+    { // poke / siege
+      blue: { M: [760, 790], G: [720, 830], R: [800, 760], E: [690, 760], J: [740, 720] },
+      red: { R: [885, 600], E: [860, 520], J: [910, 540], M: [870, 470], G: [900, 440] },
+      arrows: [{ from: [760, 790], to: [870, 660], c: "b", dash: true }, { from: [720, 830], to: [880, 680], c: "b", dash: true }],
+      zones: [{ at: [885, 670], r: 70, c: "r", label: "turret" }]
+    },
+    { // pick-off
+      blue: { R: [600, 300], J: [560, 250], M: [500, 330], E: [300, 160], G: [700, 860] },
+      red: { M: [700, 330], J: [800, 300], R: [860, 220], E: [330, 115], G: [880, 700] },
+      arrows: [{ from: [600, 300], to: [690, 330], c: "y" }, { from: [560, 250], to: [680, 315], c: "y" }],
+      zones: [{ at: [580, 280], r: 70, c: "b", label: "fog" }]
+    },
+    { // split push
+      blue: { E: [420, 120], J: [620, 760], R: [600, 820], M: [560, 790], G: [520, 850] },
+      red: { E: [790, 330], J: [700, 640], R: [740, 620], M: [760, 680], G: [800, 600] },
+      arrows: [{ from: [420, 120], to: [340, 115], c: "b", dash: true }, { from: [620, 760], to: [560, 820], c: "w" }],
+      zones: [{ at: [330, 115], r: 60, c: "r", label: "turret" }]
+    }
+  ];
+  $$("#compGrid > .card").forEach(function (card, i) {
+    if (!FORMS[i]) return;
+    var box = document.createElement("div");
+    box.className = "formation";
+    card.insertBefore(box, card.children[1] || null);
+    window.MiniMap.render(box, FORMS[i], { arrows: FORMS[i].arrows, zones: FORMS[i].zones });
+  });
+
+  /* ---------------- decision loop ---------------- */
+  (function () {
+    var grid = $("#page-decisions .grid.grid-3");
+    if (!grid) return;
+    var cards = $$(".card", grid), N = cards.length, R = 150, C = 200;
+    var nodes = cards.map(function (c, i) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / N;
+      var x = C + R * Math.cos(a), y = C + R * Math.sin(a);
+      var title = $("h3", c).innerHTML.replace(/^\d+\s*·\s*/, "");
+      return '<g class="dl-node" data-i="' + i + '" tabindex="0" role="button" transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ')">' +
+        '<circle r="46"/><text y="-6" text-anchor="middle" class="n">' + (i + 1) + '</text><foreignObject x="-60" y="2" width="120" height="40"><div class="dl-t">' + title + "</div></foreignObject></g>";
+    }).join("");
+    var arcs = "";
+    for (var i = 0; i < N; i++) {
+      var a1 = -Math.PI / 2 + i * 2 * Math.PI / N + 0.3, a2 = -Math.PI / 2 + (i + 1) * 2 * Math.PI / N - 0.3;
+      arcs += '<path d="M' + (C + R * Math.cos(a1)).toFixed(1) + " " + (C + R * Math.sin(a1)).toFixed(1) + " A" + R + " " + R + " 0 0 1 " +
+        (C + R * Math.cos(a2)).toFixed(1) + " " + (C + R * Math.sin(a2)).toFixed(1) + '" marker-end="url(#dlArrow)"/>';
+    }
+    var wrap = document.createElement("div");
+    wrap.className = "dloop";
+    wrap.innerHTML = '<svg viewBox="0 0 400 400" class="dl-svg"><defs><marker id="dlArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ff7a45"/></marker></defs>' +
+      '<g class="dl-arcs">' + arcs + '</g><text x="200" y="196" text-anchor="middle" class="dl-c">' + '<tspan class="en">Repeat when</tspan><tspan class="id">Ulangi saat</tspan>' +
+      '</text><text x="200" y="220" text-anchor="middle" class="dl-c2"><tspan class="en">anything changes</tspan><tspan class="id">ada yang berubah</tspan></text>' + nodes + "</svg>" +
+      '<div class="dl-card"></div>';
+    grid.parentNode.insertBefore(wrap, grid);
+    grid.style.display = "none";
+    var cur = 0, timer = null;
+    function show(i) {
+      cur = i;
+      $$(".dl-node", wrap).forEach(function (n) { n.classList.toggle("on", +n.dataset.i === i); });
+      $(".dl-card", wrap).innerHTML = cards[i].innerHTML +
+        '<div class="row"><button class="btn" data-dl="-1">◀</button><button class="btn primary" data-dl="1">' + bi("Next question", "Pertanyaan berikutnya") + " ▶</button></div>";
+    }
+    wrap.addEventListener("click", function (e) {
+      var n = e.target.closest(".dl-node"), b = e.target.closest("[data-dl]");
+      if (n) show(+n.dataset.i);
+      if (b) show((cur + (+b.dataset.dl) + N) % N);
+    });
+    wrap.addEventListener("keydown", function (e) {
+      var n = e.target.closest(".dl-node");
+      if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); show(+n.dataset.i); }
+    });
+    show(0);
+  })();
 
   /* ---------------- init ---------------- */
   var initialLang = store("ml101-lang") || ((navigator.language || "").toLowerCase().indexOf("id") === 0 ? "id" : "en");

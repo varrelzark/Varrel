@@ -24,8 +24,10 @@
       <a href="#draft">Draft</a>
       <a href="#comps"><span class="en">Team Comp</span><span class="id">Komposisi</span></a>
       <a href="#decisions"><span class="en">Decisions</span><span class="id">Keputusan</span></a>
+      <a href="#items">Item</a>
       <a href="#improve"><span class="en">Improve</span><span class="id">Berkembang</span></a>
       <span class="group-label">|</span>
+      <a href="#tactics"><span class="en">Tactics</span><span class="id">Taktik</span></a>
       <a href="#tierlist">Tier List</a>
       <a href="#draftsim"><span class="en">Draft Sim</span><span class="id">Simulasi Draft</span></a>
       <a href="#counters">Counter</a>
@@ -58,108 +60,9 @@
     </div>
 
     <figure class="lh-map">
-      <svg viewBox="0 0 600 600" role="img" aria-label="Simplified MOBA map with three lanes, river, jungle, Turtle and Lord">
-        <defs>
-          <radialGradient id="g-ground" cx="50%" cy="50%" r="70%">
-            <stop offset="0" stop-color="#1d5442"/><stop offset=".65" stop-color="#123a2e"/><stop offset="1" stop-color="#0a221b"/>
-          </radialGradient>
-          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
-          <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
-        </defs>
-        <rect x="6" y="6" width="588" height="588" rx="34" fill="url(#g-ground)" stroke="#2f6b58" stroke-width="2"/>
-
-        <!-- jungle trees -->
-        <g fill="#0c2a21" opacity=".95">
-          <circle cx="170" cy="250" r="34"/><circle cx="205" cy="225" r="26"/><circle cx="150" cy="300" r="24"/><circle cx="240" cy="430" r="30"/><circle cx="200" cy="455" r="22"/><circle cx="285" cy="440" r="20"/>
-          <circle cx="430" cy="350" r="34"/><circle cx="395" cy="375" r="26"/><circle cx="450" cy="300" r="24"/><circle cx="360" cy="170" r="30"/><circle cx="400" cy="145" r="22"/><circle cx="315" cy="160" r="20"/>
-        </g>
-        <g fill="#1f5a45">
-          <circle cx="178" cy="242" r="12"/><circle cx="245" cy="422" r="10"/><circle cx="422" cy="358" r="12"/><circle cx="355" cy="178" r="10"/><circle cx="208" cy="220" r="8"/><circle cx="392" cy="380" r="8"/>
-        </g>
-
-        <!-- river -->
-        <path d="M30 30 C150 170 230 250 300 300 C370 350 450 430 570 570" fill="none" stroke="#38b7c9" stroke-width="54" opacity=".22" filter="url(#glow)"/>
-        <path d="M30 30 C150 170 230 250 300 300 C370 350 450 430 570 570" fill="none" stroke="#2b8fa1" stroke-width="34" stroke-linecap="round" opacity=".75"/>
-        <path d="M30 30 C150 170 230 250 300 300 C370 350 450 430 570 570" fill="none" stroke="#8be3ee" stroke-width="2" stroke-dasharray="6 14" opacity=".6"/>
-
-        <!-- lanes (clickable) -->
-        <a href="#roles-exp" class="lane-link">
-          <path d="M90 510 L90 90 L510 90" fill="none" stroke="#d8c79b" stroke-width="26" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
-          <path d="M90 510 L90 90 L510 90" fill="none" stroke="#ff8a4c" stroke-width="4" stroke-linejoin="round" opacity=".9"/>
-        </a>
-        <a href="#roles-gold" class="lane-link">
-          <path d="M90 510 L510 510 L510 90" fill="none" stroke="#d8c79b" stroke-width="26" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>
-          <path d="M90 510 L510 510 L510 90" fill="none" stroke="#f4c04e" stroke-width="4" stroke-linejoin="round" opacity=".9"/>
-        </a>
-        <a href="#roles-mid" class="lane-link">
-          <path d="M90 510 L510 90" fill="none" stroke="#d8c79b" stroke-width="26" stroke-linecap="round" opacity=".9"/>
-          <path d="M90 510 L510 90" fill="none" stroke="#6aa8ff" stroke-width="4" opacity=".9"/>
-        </a>
-
-        <!-- objectives -->
-        <a href="#timers" class="lane-link">
-          <circle cx="168" cy="190" r="30" fill="#0d2f36" stroke="#8be3ee" stroke-width="3"/>
-          <ellipse cx="168" cy="192" rx="15" ry="11" fill="#4fd1a1"/><circle cx="185" cy="188" r="5" fill="#4fd1a1"/>
-          <path d="M160 186 h16 M158 194 h20" stroke="#0d2f36" stroke-width="2"/>
-          <circle cx="432" cy="410" r="34" fill="#2a1630" stroke="#c08bff" stroke-width="3"/>
-          <path d="M418 420 L424 396 L432 410 L440 396 L446 420 Z" fill="#c08bff"/>
-          <circle cx="432" cy="414" r="4" fill="#2a1630"/>
-        </a>
-
-        <!-- towers -->
-        <g fill="#7fb2ff" stroke="#0a221b" stroke-width="3">
-          <rect x="80" y="370" width="20" height="20" rx="4" transform="rotate(45 90 380)"/><rect x="80" y="240" width="20" height="20" rx="4" transform="rotate(45 90 250)"/>
-          <rect x="210" y="500" width="20" height="20" rx="4" transform="rotate(45 220 510)"/><rect x="340" y="500" width="20" height="20" rx="4" transform="rotate(45 350 510)"/>
-          <rect x="180" y="400" width="20" height="20" rx="4" transform="rotate(45 190 410)"/><rect x="240" y="340" width="20" height="20" rx="4" transform="rotate(45 250 350)"/>
-        </g>
-        <g fill="#ff7a85" stroke="#0a221b" stroke-width="3">
-          <rect x="500" y="210" width="20" height="20" rx="4" transform="rotate(45 510 220)"/><rect x="500" y="340" width="20" height="20" rx="4" transform="rotate(45 510 350)"/>
-          <rect x="370" y="80" width="20" height="20" rx="4" transform="rotate(45 380 90)"/><rect x="240" y="80" width="20" height="20" rx="4" transform="rotate(45 250 90)"/>
-          <rect x="400" y="180" width="20" height="20" rx="4" transform="rotate(45 410 190)"/><rect x="340" y="240" width="20" height="20" rx="4" transform="rotate(45 350 250)"/>
-        </g>
-
-        <!-- bases -->
-        <circle cx="90" cy="510" r="52" fill="#2f7bff" opacity=".35" filter="url(#glow)"/>
-        <circle cx="90" cy="510" r="32" fill="#2f7bff" stroke="#cfe0ff" stroke-width="4"/>
-        <circle cx="510" cy="90" r="52" fill="#ff4d5e" opacity=".35" filter="url(#glow)"/>
-        <circle cx="510" cy="90" r="32" fill="#ff4d5e" stroke="#ffd6db" stroke-width="4"/>
-
-        <!-- minion waves -->
-        <g id="minions">
-          <g fill="#cfe0ff">
-            <circle r="5"><animateMotion dur="8s" repeatCount="indefinite" path="M90 510 L300 300"/><animate attributeName="opacity" values="0;1;1;0" dur="8s" repeatCount="indefinite"/></circle>
-            <circle r="5"><animateMotion dur="8s" begin="-.5s" repeatCount="indefinite" path="M90 510 L300 300"/><animate attributeName="opacity" values="0;1;1;0" dur="8s" begin="-.5s" repeatCount="indefinite"/></circle>
-            <circle r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M90 510 L90 90"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" repeatCount="indefinite"/></circle>
-            <circle r="5"><animateMotion dur="9s" begin="-.6s" repeatCount="indefinite" path="M90 510 L90 90"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" begin="-.6s" repeatCount="indefinite"/></circle>
-            <circle r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M90 510 L510 510"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" repeatCount="indefinite"/></circle>
-            <circle r="5"><animateMotion dur="9s" begin="-.6s" repeatCount="indefinite" path="M90 510 L510 510"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" begin="-.6s" repeatCount="indefinite"/></circle>
-          </g>
-          <g fill="#ffd6db">
-            <circle r="5"><animateMotion dur="8s" repeatCount="indefinite" path="M510 90 L300 300"/><animate attributeName="opacity" values="0;1;1;0" dur="8s" repeatCount="indefinite"/></circle>
-            <circle r="5"><animateMotion dur="8s" begin="-.5s" repeatCount="indefinite" path="M510 90 L300 300"/><animate attributeName="opacity" values="0;1;1;0" dur="8s" begin="-.5s" repeatCount="indefinite"/></circle>
-            <circle r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M510 90 L90 90"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" repeatCount="indefinite"/></circle>
-            <circle r="5"><animateMotion dur="9s" begin="-.6s" repeatCount="indefinite" path="M510 90 L90 90"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" begin="-.6s" repeatCount="indefinite"/></circle>
-            <circle r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M510 90 L510 510"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" repeatCount="indefinite"/></circle>
-            <circle r="5"><animateMotion dur="9s" begin="-.6s" repeatCount="indefinite" path="M510 90 L510 510"/><animate attributeName="opacity" values="0;1;1;0" dur="9s" begin="-.6s" repeatCount="indefinite"/></circle>
-          </g>
-        </g>
-
-        <!-- labels -->
-        <g class="map-label">
-          <text x="58" y="300" transform="rotate(-90 58 300)" text-anchor="middle">EXP lane</text>
-          <text x="300" y="552" text-anchor="middle">Gold lane</text>
-          <text x="232" y="262" transform="rotate(-45 232 262)" text-anchor="middle">Mid lane</text>
-          <text x="168" y="240" text-anchor="middle">Turtle</text>
-          <text x="432" y="466" text-anchor="middle">Lord</text>
-          <text x="345" y="355" transform="rotate(42 345 355)" text-anchor="middle" class="river">River</text>
-          <text x="420" y="300" text-anchor="middle" class="jg">Jungle</text>
-          <text x="180" y="300" text-anchor="middle" class="jg">Jungle</text>
-          <text x="90" y="572" text-anchor="middle" class="base">Blue base</text>
-          <text x="510" y="40" text-anchor="middle" class="base">Red base</text>
-        </g>
-      </svg>
-      <figcaption class="en">Simplified diagram, not the exact in-game layout.</figcaption>
-      <figcaption class="id">Diagram sederhana, bukan layout persis di dalam game.</figcaption>
+      <div id="homeMap"></div>
+      <figcaption class="en">Your team's view: your base bottom-left, Gold lane at the bottom, EXP lane at the top, first Turtle at the EXP-side pit. Camp positions are approximate.</figcaption>
+      <figcaption class="id">Sudut pandang tim kita: base di kiri bawah, Gold lane di bawah, EXP lane di atas, Turtle pertama di pit sisi EXP. Posisi camp perkiraan.</figcaption>
     </figure>
   </div>
 
@@ -195,6 +98,14 @@
 
   <h2 class="sec-title en">Practice tools</h2><h2 class="sec-title id">Alat latihan</h2>
   <div class="tool-grid">
+    <a class="tool" href="#tactics">
+      <div class="tool-pv tac"><svg viewBox="0 0 200 66" aria-hidden="true"><path d="M18 50 Q70 6 128 30" fill="none" stroke="#ffd36b" stroke-width="3" stroke-dasharray="6 5"/><path d="M122 24 L132 31 L121 36 Z" fill="#ffd36b"/><circle cx="18" cy="50" r="10" fill="#2f7bff" stroke="#4fd1a1" stroke-width="3"/><text x="18" y="54" text-anchor="middle">J</text><circle cx="150" cy="34" r="10" fill="#ff4d5e" stroke="#f4c04e" stroke-width="3"/><text x="150" y="38" text-anchor="middle">G</text><circle cx="176" cy="20" r="10" fill="#ff4d5e" stroke="#c08bff" stroke-width="3"/><text x="176" y="24" text-anchor="middle">R</text></svg></div>
+      <b><span class="en">Tactics board</span><span class="id">Papan taktik</span></b><span class="en">Animated plays step by step, plus a board to draw your own.</span><span class="id">Strategi animasi per langkah, plus papan untuk menggambar sendiri.</span>
+    </a>
+    <a class="tool" href="#items">
+      <div class="tool-pv build"><i></i><i class="c"></i><i class="c"></i><i class="s"></i><i class="s"></i><i class="l"></i></div>
+      <b><span class="en">Build helper</span><span class="id">Build helper</span></b><span class="en">Six slots from your role and the enemy's threats.</span><span class="id">Enam slot dari role-mu dan ancaman lawan.</span>
+    </a>
     <a class="tool" href="#tierlist">
       <div class="tool-pv tiers"><i style="--w:92%;--c:var(--tS)">S</i><i style="--w:74%;--c:var(--tA)">A</i><i style="--w:55%;--c:var(--tB)">B</i></div>
       <b>Tier list</b><span class="en">Ranked and pro views per lane, with sources. Editable.</span><span class="id">Tampilan ranked dan pro per lane, dengan sumber. Bisa diedit.</span>
@@ -227,37 +138,23 @@
     <p class="id"><b>Satu kalimat yang menjelaskan MLBB:</b> kamu menang dengan menghancurkan base lawan, dan semua hal lain (kill, farm, Turtle, Lord) hanya penting karena membantumu mengambil tower lebih cepat daripada lawan mengambil tower-mu.</p>
   </div>
 
-  <h2 class="en">The map</h2><h2 class="id">Map</h2>
-  <div class="grid grid-2">
-    <div class="card">
-      <h3 class="en">Lanes</h3><h3 class="id">Lane</h3>
-      <ul class="tight">
-        <li><span class="lane exp">EXP</span> <span class="en">Side lane where minions give <b>bonus EXP</b>. Fighters and tanky heroes who need levels.</span><span class="id">Side lane yang minionnya memberi <b>bonus EXP</b>. Fighter dan hero tebal yang butuh level.</span></li>
-        <li><span class="lane mid">Mid</span> <span class="en">Shortest lane, closest to both rivers. Mages who clear fast and rotate.</span><span class="id">Lane terpendek, paling dekat ke kedua river. Mage yang clear cepat dan rotasi.</span></li>
-        <li><span class="lane gold">Gold</span> <span class="en">Side lane where minions give <b>bonus gold</b>. Marksmen (and some mages) who need items.</span><span class="id">Side lane yang minionnya memberi <b>bonus gold</b>. Marksman (dan beberapa mage) yang butuh item.</span></li>
-        <li><span class="lane jungle">Jungle</span> <span class="en">Neutral camps between lanes. The jungler farms these with Retribution and controls objectives.</span><span class="id">Camp netral di antara lane. Jungler farm di sini dengan Retribution dan mengontrol objektif.</span></li>
-        <li><span class="lane roam">Roam</span> <span class="en">Not a lane: the roamer moves between lanes and jungle, protecting and creating numbers advantages.</span><span class="id">Bukan lane: roamer bergerak di antara lane dan jungle, melindungi dan menciptakan keunggulan jumlah.</span></li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3 class="en">Structures</h3><h3 class="id">Bangunan</h3>
-      <p class="en">Each lane has an <b>outer turret, inner turret and base turret</b>, then the base crystal. Turrets hit hard early, so diving under one before ~mid game is usually a mistake unless you have a tank to take the shots.</p>
-      <p class="id">Tiap lane punya <b>turret luar, turret dalam, dan turret base</b>, lalu crystal base. Turret sangat sakit di awal, jadi dive ke bawah turret sebelum ~mid game biasanya kesalahan kecuali ada tank yang menahan tembakan.</p>
-      <p class="en">Losing an outer turret opens your jungle to invades. That is why the first turret in a lane is worth more than its gold.</p>
-      <p class="id">Kehilangan turret luar membuka jungle-mu untuk di-invade. Itulah kenapa turret pertama di sebuah lane bernilai lebih dari sekadar gold-nya.</p>
-    </div>
+  <h2 class="en">The map: tap anything</h2><h2 class="id">Map: ketuk apa saja</h2>
+  <div class="map-explorer">
+    <div id="basicsMap"></div>
+    <div class="card map-info" id="basicsMapInfo"></div>
   </div>
 
-  <h2 class="en">Objectives</h2><h2 class="id">Objektif</h2>
+  <details><summary><span class="en">Objectives table</span><span class="id">Tabel objektif</span></summary>
   <div class="table-wrap"><table>
     <thead><tr><th>Objective</th><th class="en">When</th><th class="id">Kapan</th><th class="en">Why it matters</th><th class="id">Kenapa penting</th></tr></thead>
     <tbody>
       <tr><td><b>Turtle</b></td><td><span class="en">First spawn 2:00, respawns during the early game</span><span class="id">Spawn pertama 2:00, respawn selama early game</span></td><td><span class="en">Team gold + EXP and a shield. Early tempo: the team that takes it usually rotates into a turret next.</span><span class="id">Gold + EXP tim dan shield. Tempo awal: tim yang mengambilnya biasanya lanjut rotasi ke turret.</span></td></tr>
       <tr><td><b>Lord</b></td><td><span class="en">8:00, then respawns; evolves later in the game</span><span class="id">8:00, lalu respawn; berevolusi di late game</span></td><td><span class="en">Pushes a lane for you. In late game, Lord + a won fight usually ends the game.</span><span class="id">Mendorong lane untukmu. Di late game, Lord + menang fight biasanya mengakhiri game.</span></td></tr>
-      <tr><td><b>Red / Blue buff</b></td><td><span class="en">From the start; respawn after being taken</span><span class="id">Dari awal; respawn setelah diambil</span></td><td><span class="en">Red: bonus damage + slow on hit. Blue: mana/energy regen and cooldown help. Stealing them slows the enemy jungler.</span><span class="id">Red: bonus damage + slow saat menyerang. Blue: regen mana/energi dan bantuan cooldown. Mencurinya memperlambat jungler lawan.</span></td></tr>
+      <tr><td><b>Red (orange) / Blue (purple) buff</b></td><td><span class="en">From the start; respawn after being taken</span><span class="id">Dari awal; respawn setelah diambil</span></td><td><span class="en">Red: bonus damage + slow on hit. Blue: mana/energy regen and cooldown help. Stealing them slows the enemy jungler.</span><span class="id">Red: bonus damage + slow saat menyerang. Blue: regen mana/energi dan bantuan cooldown. Mencurinya memperlambat jungler lawan.</span></td></tr>
       <tr><td><b>Lithowanderer</b></td><td class="en">River crab</td><td class="id">Kepiting river</td><td><span class="en">Small gold/EXP objective in the river; a reason to fight for river control early.</span><span class="id">Objektif kecil gold/EXP di river; alasan untuk memperebutkan kontrol river di awal.</span></td></tr>
     </tbody>
   </table></div>
+  </details>
   <p class="muted"><span class="en">Exact respawn rules change between patches and sources disagree. See the</span><span class="id">Aturan respawn persisnya berubah antar patch dan sumbernya tidak sepakat. Lihat</span> <a href="#timers"><span class="en">timer page</span><span class="id">halaman timer</span></a>.</p>
 
   <h2 class="en">Gold, EXP and why dying costs so much</h2><h2 class="id">Gold, EXP, dan kenapa mati itu mahal</h2>
@@ -268,7 +165,7 @@
     <p class="id"><b>Power spike:</b> level 4 (kebanyakan hero membuka ultimate), item core pertama, dan dua-tiga item. Pemain yang bagus tahu kapan hero-nya dan hero lawan sedang spike, dan fight di momen itu.</p>
   </div>
 
-  <h2>Battle Spells</h2>
+  <details><summary>Battle Spells</summary>
   <div class="grid grid-2">
     <div class="card">
       <ul class="tight">
@@ -287,7 +184,8 @@
       </ul>
     </div>
   </div>
-  <p class="muted"><span class="en">Emblems, roam blessings on boots and Retribution upgrades are reworked often. Check the in-game recommended setup for your hero after every patch rather than copying an old guide.</span><span class="id">Emblem, blessing roam di sepatu, dan upgrade Retribution sering dirombak. Cek setup rekomendasi in-game untuk hero-mu setiap patch daripada menyalin guide lama.</span></p>
+  <p class="muted"><span class="en">Emblems, roam blessings on boots and Retribution upgrades are reworked often. Check the in-game recommended setup for your hero after every patch rather than copying an old guide.</span><span class="id">Emblem, blessing roam di sepatu, dan upgrade Retribution sering dirombak. Cek setup rekomendasi in-game untuk hero-mu setiap patch daripada menyalin guide lama.</span> <a href="#items"><span class="en">Items & emblems →</span><span class="id">Item & emblem →</span></a></p>
+  </details>
 
   <h2 class="en">Vision without wards</h2><h2 class="id">Vision tanpa ward</h2>
   <div class="card">
@@ -295,7 +193,7 @@
     <p class="id">MLBB <b>tidak punya item ward</b>. Vision berasal dari hero, minion, turret, dan beberapa skill. Itu membuat bush dan fog jadi terrain paling penting di game: setiap bush yang belum dicek bisa berisi lima musuh. Dua akibatnya: (1) posisi roamer <em>adalah</em> vision tim; (2) jangan pernah face-check bush sendirian kalau kamu carry. Biarkan tank atau skill-shot yang mengecek.</p>
   </div>
 
-  <h2 class="en">Glossary</h2><h2 class="id">Glosarium</h2>
+  <details><summary><span class="en">Glossary</span><span class="id">Glosarium</span></summary>
   <div class="table-wrap"><table>
     <tbody>
       <tr><td><b>Rotate</b></td><td><span class="en">Leave your lane to help elsewhere, ideally after pushing your wave.</span><span class="id">Meninggalkan lane untuk membantu tempat lain, idealnya setelah mendorong wave.</span></td></tr>
@@ -311,6 +209,7 @@
       <tr><td><b>Win condition</b></td><td><span class="en">The specific way your team wins this game (e.g. "Claude gets 3 items", "Atlas lands ult on 3+").</span><span class="id">Cara spesifik tim kamu menang di game ini (mis. "Claude dapat 3 item", "Atlas kena ult ke 3+ orang").</span></td></tr>
     </tbody>
   </table></div>
+  </details>
 </section>
 
 <!-- ============================ ROLES ============================ -->
@@ -334,6 +233,9 @@
       <p class="en">You decide where the game is played. You have the most gold, Retribution for objectives, and the freedom to show up anywhere. Your real job is not kills: it is <b>converting your team's advantages into Turtles, Lords and turrets</b>.</p>
       <p class="id">Kamu menentukan di mana game dimainkan. Gold-mu paling banyak, punya Retribution untuk objektif, dan bebas muncul di mana saja. Tugas utamamu bukan kill: tapi <b>mengubah keunggulan tim menjadi Turtle, Lord, dan turret</b>.</p>
     </div>
+    <h3 class="pb-title"><span class="en">Watch it: where you should be</span><span class="id">Lihat: di mana kamu seharusnya berada</span></h3>
+    <div class="pb-mount" data-pb="clear,turtle,gank,lord" data-focus="J"></div>
+    <details><summary><span class="en">Phase-by-phase notes</span><span class="id">Catatan per fase</span></summary>
     <div class="timeline">
       <div class="card phase early"><div class="time">0:00–4:00</div><h3>Early</h3>
         <ul class="tight en"><li>Plan your full clear before minions spawn. Start on the side where your strongest laner is, so you finish near them.</li><li>Be at Turtle by 2:00 with Retribution up. If you can't contest, take something elsewhere at the same time (enemy buff, a gank).</li><li>Track the enemy jungler: if you saw him top, he's not bottom. Tell your team.</li><li>Level 4 = ultimate: the first real gank window for most junglers.</li></ul>
@@ -358,6 +260,7 @@
         <ul class="xlist id"><li>Mengejar kill ke jungle lawan dan kehilangan Turtle.</li><li>Gank lane yang wave-nya terdorong ke turret lawan.</li><li>Memakai Retribution di camp tepat sebelum objektif.</li><li>Build full damage tanpa cara bertahan di late game.</li></ul>
       </div>
     </div>
+    </details>
     <div class="card"><h3><span class="en">Current picks</span><span class="id">Pick saat ini</span></h3><div data-rolepicks="jungle"></div></div>
   </div>
 
@@ -368,6 +271,9 @@
       <p class="en">Mid is the shortest lane and touches both rivers. Your power is <b>push, then move</b>: clear the wave fast, then appear at Turtle, a side lane or the jungle before the enemy mid can follow. Most mid mages are also the team's main AoE or burst in fights.</p>
       <p class="id">Mid adalah lane terpendek dan menyentuh kedua river. Kekuatanmu adalah <b>push, lalu gerak</b>: clear wave dengan cepat, lalu muncul di Turtle, side lane, atau jungle sebelum mid lawan bisa menyusul. Kebanyakan mage mid juga sumber AoE atau burst utama tim saat fight.</p>
     </div>
+    <h3 class="pb-title"><span class="en">Watch it: where you should be</span><span class="id">Lihat: di mana kamu seharusnya berada</span></h3>
+    <div class="pb-mount" data-pb="turtle,lord,split" data-focus="M"></div>
+    <details><summary><span class="en">Phase-by-phase notes</span><span class="id">Catatan per fase</span></summary>
     <div class="timeline">
       <div class="card phase early"><div class="time">0:00–4:00</div><h3>Early</h3>
         <ul class="tight en"><li>Win wave priority: clear faster than the enemy mid.</li><li>Rotate to Turtle at 2:00 after shoving the wave.</li><li>Help the jungler at level 1–2 if the enemy invades.</li></ul>
@@ -386,6 +292,7 @@
       <div class="card"><h3 class="en">Habits</h3><h3 class="id">Kebiasaan</h3><ul class="checklist en"><li>Count the enemy's escape skills before you burst.</li><li>Rotate with a purpose: a turret, a Turtle, or saving a lane.</li><li>Ping when the enemy mid goes missing.</li></ul><ul class="checklist id"><li>Hitung skill kabur lawan sebelum burst.</li><li>Rotasi dengan tujuan: turret, Turtle, atau menyelamatkan lane.</li><li>Ping saat mid lawan hilang.</li></ul></div>
       <div class="card"><h3 class="en">Common mistakes</h3><h3 class="id">Kesalahan umum</h3><ul class="xlist en"><li>Rotating without pushing first (losing wave and turret).</li><li>Using all skills on the tank.</li><li>Walking into fog alone in mid/late game.</li></ul><ul class="xlist id"><li>Rotasi tanpa mendorong wave dulu (rugi wave dan turret).</li><li>Menghabiskan semua skill ke tank.</li><li>Masuk fog sendirian di mid/late game.</li></ul></div>
     </div>
+    </details>
     <div class="card"><h3><span class="en">Current picks</span><span class="id">Pick saat ini</span></h3><div data-rolepicks="mid"></div></div>
   </div>
 
@@ -396,6 +303,9 @@
       <p class="en">You give up farm to give everyone else safety and numbers. You are the team's vision (MLBB has no wards), the engage or the peel, and the one who makes 2v1s happen. A good roamer is never "nowhere": every second you should be protecting someone, preparing an objective, or giving vision on the enemy jungler.</p>
       <p class="id">Kamu mengorbankan farm supaya yang lain aman dan unggul jumlah. Kamu adalah vision tim (MLBB tidak punya ward), sumber engage atau peel, dan yang menciptakan 2v1. Roamer yang bagus tidak pernah "tidak di mana-mana": setiap detik kamu harus melindungi seseorang, menyiapkan objektif, atau memberi vision atas jungler lawan.</p>
     </div>
+    <h3 class="pb-title"><span class="en">Watch it: where you should be</span><span class="id">Lihat: di mana kamu seharusnya berada</span></h3>
+    <div class="pb-mount" data-pb="turtle,trade,lord" data-focus="R"></div>
+    <details><summary><span class="en">Phase-by-phase notes</span><span class="id">Catatan per fase</span></summary>
     <div class="timeline">
       <div class="card phase early"><div class="time">0:00–4:00</div><h3>Early</h3>
         <ul class="tight en"><li>Help the jungler's first camp if needed, then sit with the lane that is most at risk (usually gold).</li><li>Be at Turtle at 2:00: you are the body that tanks it or zones the enemy.</li><li>Stand in the bushes at jungle entrances so your laners see ganks coming.</li></ul>
@@ -414,6 +324,7 @@
       <div class="card"><h3 class="en">Habits</h3><h3 class="id">Kebiasaan</h3><ul class="checklist en"><li>Always know where the enemy jungler is, or ping that he's missing.</li><li>Buy the roam boots and team items (defence auras, anti-heal when needed).</li><li>Watch your carries' HP, not your KDA.</li></ul><ul class="checklist id"><li>Selalu tahu posisi jungler lawan, atau ping bahwa dia hilang.</li><li>Beli sepatu roam dan item tim (aura defense, anti-heal saat perlu).</li><li>Perhatikan HP carry, bukan KDA-mu.</li></ul></div>
       <div class="card"><h3 class="en">Common mistakes</h3><h3 class="id">Kesalahan umum</h3><ul class="xlist en"><li>Following the jungler around while lanes get dived.</li><li>Engaging when your damage is 10 seconds away.</li><li>Taking lane farm away from gold/mid.</li></ul><ul class="xlist id"><li>Mengikuti jungler terus sementara lane di-dive.</li><li>Engage saat damage tim masih 10 detik jauhnya.</li><li>Mengambil farm lane gold/mid.</li></ul></div>
     </div>
+    </details>
     <div class="card"><h3><span class="en">Current picks</span><span class="id">Pick saat ini</span></h3><div data-rolepicks="roam"></div></div>
   </div>
 
@@ -424,6 +335,9 @@
       <p class="en">EXP lane is the loneliest role: long 1v1s, few rotations to help you, and the closest lane to one of the objectives. You win it by <b>trading well, managing the wave and knowing when you are outnumbered</b>. Later you become either the front line, the flank, or the split-pusher who pulls enemies away from Lord.</p>
       <p class="id">EXP lane adalah role paling sepi: 1v1 panjang, jarang dibantu rotasi, dan lane yang dekat salah satu objektif. Kamu menang dengan <b>trade yang bagus, mengatur wave, dan tahu kapan kalah jumlah</b>. Nanti kamu jadi frontline, flank, atau split pusher yang menarik musuh menjauh dari Lord.</p>
     </div>
+    <h3 class="pb-title"><span class="en">Watch it: where you should be</span><span class="id">Lihat: di mana kamu seharusnya berada</span></h3>
+    <div class="pb-mount" data-pb="turtle,split,lord" data-focus="E"></div>
+    <details><summary><span class="en">Phase-by-phase notes</span><span class="id">Catatan per fase</span></summary>
     <div class="timeline">
       <div class="card phase early"><div class="time">0:00–4:00</div><h3>Early</h3>
         <ul class="tight en"><li>Trade when the enemy uses a skill on minions; back off when your key skill is on cooldown.</li><li>Help at Turtle if it spawns on your side, but don't lose a whole wave for it.</li><li>Level 4 is a big spike for most fighters: count levels.</li></ul>
@@ -442,6 +356,7 @@
       <div class="card"><h3 class="en">Habits</h3><h3 class="id">Kebiasaan</h3><ul class="checklist en"><li>Know your matchup: who wins level 1, level 4, and late.</li><li>Ping when the enemy EXP laner leaves the lane.</li><li>Buy one defensive item early if you are the front line.</li></ul><ul class="checklist id"><li>Pahami matchup: siapa menang level 1, level 4, dan late.</li><li>Ping saat EXP laner lawan meninggalkan lane.</li><li>Beli satu item defense lebih awal kalau kamu frontline.</li></ul></div>
       <div class="card"><h3 class="en">Common mistakes</h3><h3 class="id">Kesalahan umum</h3><ul class="xlist en"><li>Fighting a 1v1 you lose, repeatedly.</li><li>Split pushing while your team fights 4v5 at Lord.</li><li>Pushing without knowing where the enemy jungler is.</li></ul><ul class="xlist id"><li>Berulang kali duel 1v1 yang kamu kalah.</li><li>Split push saat tim fight 4v5 di Lord.</li><li>Push tanpa tahu posisi jungler lawan.</li></ul></div>
     </div>
+    </details>
     <div class="card"><h3><span class="en">Current picks</span><span class="id">Pick saat ini</span></h3><div data-rolepicks="exp"></div></div>
   </div>
 
@@ -452,6 +367,9 @@
       <p class="en">You are the team's sustained damage and the main turret-killer. Early, your job is to <b>farm without dying</b>; mid game, to <b>take turrets</b>; late game, to <b>survive the fight's first five seconds</b> and then deal damage. Every death you avoid is gold your team keeps.</p>
       <p class="id">Kamu adalah damage berkelanjutan tim dan penghancur turret utama. Early, tugasmu <b>farm tanpa mati</b>; mid game, <b>mengambil turret</b>; late game, <b>bertahan hidup di lima detik pertama fight</b> lalu memberi damage. Setiap kematian yang kamu hindari adalah gold yang tetap milik tim.</p>
     </div>
+    <h3 class="pb-title"><span class="en">Watch it: where you should be</span><span class="id">Lihat: di mana kamu seharusnya berada</span></h3>
+    <div class="pb-mount" data-pb="gank,trade,afterfight" data-focus="G"></div>
+    <details><summary><span class="en">Phase-by-phase notes</span><span class="id">Catatan per fase</span></summary>
     <div class="timeline">
       <div class="card phase early"><div class="time">0:00–4:00</div><h3>Early</h3>
         <ul class="tight en"><li>Last-hit and stay healthy. The enemy roamer will often start in your lane.</li><li>When the enemy roamer and jungler disappear, assume they're coming for you.</li><li>Your first item timing matters more than an early kill.</li></ul>
@@ -470,6 +388,7 @@
       <div class="card"><h3 class="en">Habits</h3><h3 class="id">Kebiasaan</h3><ul class="checklist en"><li>Ask "where are the enemy assassins?" before every step forward.</li><li>Count your escape: Flicker, dash, ally peel.</li><li>Take turrets after won fights; don't chase.</li></ul><ul class="checklist id"><li>Tanya "assassin lawan di mana?" sebelum setiap langkah maju.</li><li>Hitung jalan kaburmu: Flicker, dash, peel teman.</li><li>Ambil turret setelah menang fight; jangan mengejar.</li></ul></div>
       <div class="card"><h3 class="en">Common mistakes</h3><h3 class="id">Kesalahan umum</h3><ul class="xlist en"><li>Farming the side lane while the team fights 4v5.</li><li>Face-checking bushes.</li><li>Standing at the front of the fight to "deal more damage".</li></ul><ul class="xlist id"><li>Farm side lane saat tim fight 4v5.</li><li>Face-check bush.</li><li>Berdiri paling depan supaya "damage lebih banyak".</li></ul></div>
     </div>
+    </details>
     <div class="card"><h3><span class="en">Current picks</span><span class="id">Pick saat ini</span></h3><div data-rolepicks="gold"></div></div>
   </div>
 </section>
@@ -485,6 +404,11 @@
     <p class="id"><b>Tiga aturan macro MLBB</b><br>1. <b>Dorong wave sebelum bergerak.</b> Wave yang terdorong ke lawan memaksa mereka mengurusnya, memberimu waktu.<br>2. <b>Tukar, jangan contest saat rugi.</b> Kalau mereka ambil Turtle, ambil turret atau jungle mereka di tempat lain di waktu yang sama.<br>3. <b>Setiap keunggulan harus menjadi bangunan.</b> Kill yang tidak berubah jadi turret atau objektif itu terbuang.</p>
   </div>
 
+  <h2 class="en">Plays, step by step</h2><h2 class="id">Strategi, langkah demi langkah</h2>
+  <p class="en muted">Pick a play, then press Play or step through it. Blue is your team, red is the enemy; letters are roles.</p>
+  <p class="id muted">Pilih strategi, lalu tekan Putar atau jalankan per langkah. Biru tim kita, merah lawan; huruf = role.</p>
+  <div class="pb-mount" data-pb="clear,turtle,trade,gank,lord,split,afterfight"></div>
+  <details><summary><span class="en">Full notes: early, mid and late game</span><span class="id">Catatan lengkap: early, mid, dan late game</span></summary>
   <div class="timeline">
     <div class="card phase early">
       <div class="time">0:00 – ~4:00</div>
@@ -573,6 +497,7 @@
       <ul class="checklist id"><li>Bertahan di bawah turret; turret membantu fight.</li><li>Farm aman dan tunggu spike item hero scaling-mu.</li><li>Cari pick-off dari fog, bukan fight 5v5 frontal.</li><li>Tukar objektif yang tidak bisa direbut: kalau mereka ambil Lord, ambil turret di tempat lain.</li></ul>
     </div>
   </div>
+  </details>
 </section>
 
 <!-- ============================ DRAFT ============================ -->
@@ -585,6 +510,7 @@
   <div class="card">
     <p class="en"><b>Tournament format</b> (as commonly described for MPL; check the current rulebook): each team bans 3, then picks go Blue 1 → Red 2 → Blue 2 → Red 1; then each team bans 2 more; then the last picks go Red 1 → Blue 2 → Red 1. The second ban phase lets teams ban counters after seeing half the enemy draft.</p>
     <p class="id"><b>Format turnamen</b> (seperti yang umum dijelaskan untuk MPL; cek rulebook terbaru): tiap tim ban 3, lalu pick Blue 1 → Red 2 → Blue 2 → Red 1; lalu tiap tim ban 2 lagi; lalu pick terakhir Red 1 → Blue 2 → Red 1. Fase ban kedua memungkinkan tim mem-ban counter setelah melihat separuh draft lawan.</p>
+    <div id="draftOrderViz"></div>
     <p class="en"><b>Ranked:</b> number of bans depends on your rank (more at Mythic and above). Picks follow the same 1-2-2-2-2-1 snake order.</p>
     <p class="id"><b>Ranked:</b> jumlah ban tergantung rank (lebih banyak di Mythic ke atas). Pick mengikuti urutan ular 1-2-2-2-2-1 yang sama.</p>
     <p><a class="btn primary" href="#draftsim"><span class="en">Practise it in the draft simulator →</span><span class="id">Latihan di simulasi draft →</span></a></p>
@@ -770,6 +696,58 @@
   </div>
 </section>
 
+<!-- ============================ ITEMS & EMBLEMS ============================ -->
+<section class="page" id="page-items">
+  <h1 class="en">Items & emblems</h1><h1 class="id">Item & emblem</h1>
+  <p class="en muted">Tell it your role and what the enemy has; it builds a six-slot plan and says why. Item names are examples from 2026 item lists: if one is gone from your shop, buy another item that does the same job.</p>
+  <p class="id muted">Pilih role kamu dan apa yang dimiliki lawan; alat ini menyusun rencana enam slot beserta alasannya. Nama item adalah contoh dari daftar item 2026: kalau ada yang hilang dari shop, beli item lain dengan fungsi yang sama.</p>
+  <div class="card" id="buildHelper"></div>
+
+  <h2 class="en">How a build is shaped</h2><h2 class="id">Bentuk sebuah build</h2>
+  <div class="build-shape">
+    <div style="--w:14%;--c:var(--muted)"><b><span class="en">Boots</span><span class="id">Sepatu</span></b><small><span class="en">first back</span><span class="id">back pertama</span></small></div>
+    <div style="--w:30%;--c:var(--gold)"><b>Core ×2</b><small><span class="en">your hero's power spike</span><span class="id">power spike hero-mu</span></small></div>
+    <div style="--w:34%;--c:var(--river)"><b><span class="en">Situational ×2</span><span class="id">Situasional ×2</span></b><small><span class="en">answer their draft</span><span class="id">jawaban untuk draft lawan</span></small></div>
+    <div style="--w:22%;--c:var(--ok)"><b><span class="en">Late</span><span class="id">Akhir</span></b><small><span class="en">survive the big fight</span><span class="id">bertahan di fight besar</span></small></div>
+  </div>
+  <p class="en muted">Rule of thumb: buy anti-heal and defence <b>when the threat shows up</b>, not after it has killed you three times.</p>
+  <p class="id muted">Patokan: beli anti-heal dan defense <b>saat ancamannya muncul</b>, bukan setelah kamu dibunuh tiga kali.</p>
+
+  <h2 class="en">Emblems</h2><h2 class="id">Emblem</h2>
+  <div class="emblem-flow">
+    <div class="ef-node"><b><span class="en">Emblem set</span><span class="id">Set emblem</span></b><small>Common · Tank · Assassin · Mage · Fighter · Support · Marksman</small></div>
+    <div class="ef-arrow">→</div>
+    <div class="ef-node"><b><span class="en">Standard talent</span><span class="id">Talent standar</span></b><small><span class="en">stats: HP, penetration, speed…</span><span class="id">stat: HP, penetrasi, speed…</span></small></div>
+    <div class="ef-arrow">→</div>
+    <div class="ef-node"><b><span class="en">Standard talent</span><span class="id">Talent standar</span></b><small><span class="en">utility: objectives, sustain…</span><span class="id">utilitas: objektif, sustain…</span></small></div>
+    <div class="ef-arrow">→</div>
+    <div class="ef-node core"><b><span class="en">Core talent</span><span class="id">Talent inti</span></b><small><span class="en">the effect your hero plays around</span><span class="id">efek utama gaya main hero</span></small></div>
+  </div>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Role</th><th>Emblem</th><th class="en">Core talent (example)</th><th class="id">Talent inti (contoh)</th><th class="en">Why</th><th class="id">Kenapa</th></tr></thead>
+    <tbody>
+      <tr><td><span class="lane jungle">Jungle</span> <span class="en">assassin</span><span class="id">assassin</span></td><td>Assassin</td><td>Killing Spree</td><td><span class="en">Resets HP and speed after kills: chain fights. Pair with an objective-damage talent.</span><span class="id">Pulih HP dan speed setelah kill: lanjut fight. Pasangkan dengan talent damage objektif.</span></td></tr>
+      <tr><td><span class="lane jungle">Jungle</span> <span class="en">tank</span><span class="id">tank</span></td><td>Tank</td><td>Concussive Blast</td><td><span class="en">AoE damage scaling with HP for tanky clears and fights.</span><span class="id">Damage AoE dari HP untuk clear dan fight hero tebal.</span></td></tr>
+      <tr><td><span class="lane mid">Mid</span></td><td>Mage</td><td>Lethal Ignition / Impure Rage</td><td><span class="en">Burst after several hits, or mana and damage from skills.</span><span class="id">Burst setelah beberapa hit, atau mana dan damage dari skill.</span></td></tr>
+      <tr><td><span class="lane roam">Roam</span></td><td>Support / Tank</td><td>Focusing Mark / Concussive Blast</td><td><span class="en">Your teammates deal more damage to the target you hit.</span><span class="id">Teman memberi damage lebih ke target yang kamu serang.</span></td></tr>
+      <tr><td><span class="lane exp">EXP</span></td><td>Fighter</td><td>War Cry / Killing Spree</td><td><span class="en">Extended-fight damage or sustain.</span><span class="id">Damage atau sustain untuk fight panjang.</span></td></tr>
+      <tr><td><span class="lane gold">Gold</span></td><td>Marksman</td><td><span class="en">attack-speed core (check in-game)</span><span class="id">core attack speed (cek in-game)</span></td><td><span class="en">Sources disagree on marksman cores; the in-game recommendation for your hero is a safe default.</span><span class="id">Sumber berbeda soal core marksman; rekomendasi in-game untuk hero-mu adalah default yang aman.</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted"><span class="en">Emblem talents were reworked several times and sources disagree on details. Sources:</span><span class="id">Talent emblem beberapa kali dirombak dan sumber berbeda di detail. Sumber:</span> <a href="https://mlbbhub.com/emblems" target="_blank" rel="noopener">MLBB Hub emblems</a>, <a href="https://metammo.com/mobile-legends-guide/emblems" target="_blank" rel="noopener">Metammo emblems</a>, <a href="https://timesaver.gg/blog/mobile-legends-anti-heal-items" target="_blank" rel="noopener">Timesaver anti-heal (S42)</a>, <a href="https://mlbbhub.com/items" target="_blank" rel="noopener">MLBB Hub items</a>.</p>
+</section>
+
+<!-- ============================ TACTICS ============================ -->
+<section class="page" id="page-tactics">
+  <h1 class="en">Tactics board</h1><h1 class="id">Papan taktik</h1>
+  <div class="tabs" data-tabs="tactics">
+    <button data-tab="plays" class="on"><span class="en">Plays</span><span class="id">Strategi</span></button>
+    <button data-tab="board"><span class="en">Free board</span><span class="id">Papan bebas</span></button>
+  </div>
+  <div class="tabpanel on" data-panel="tactics:plays"><div class="pb-mount" data-pb="all"></div></div>
+  <div class="tabpanel" data-panel="tactics:board"><div id="freeBoard"></div></div>
+</section>
+
 <!-- ============================ TIER LIST ============================ -->
 <section class="page" id="page-tierlist">
   <h1>Tier List</h1>
@@ -949,6 +927,10 @@
 </footer>
 
 <script src="js/heroes.js"></script>
+<script src="js/hero-images.js"></script>
+<script src="js/map.js"></script>
+<script src="js/playbook.js"></script>
+<script src="js/items.js"></script>
 <script src="js/tierlist.js"></script>
 <script src="js/counters.js"></script>
 <script src="js/scenarios.js"></script>
